@@ -140,3 +140,59 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+
+# Additional ML/AI files
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.tflite
+*.trt
+*.engine
+
+# Large dataset files (keep structure, ignore large binaries)
+data/raw/GTSRB/**/*.ppm
+data/raw/GTSRB/**/*.jpg
+data/raw/GTSRB/**/*.jpeg
+data/raw/GTSRB/**/*.png
+!data/raw/GTSRB/*.csv
+!data/raw/GTSRB/Meta.csv
+!data/raw/GTSRB/Train.csv
+!data/raw/GTSRB/Test.csv
+
+# Virtual environments (already covered but being explicit)
+venv/
+env/
+.venv/
+
+# Model training artifacts
+checkpoints/
+saved_models/
+model_saves/
+*.weights.h5
+
+# Large analysis files
+*.npz
+*.hdf5
+*.mat
+
+# Cache directories
+.cache/
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+
+# Streamlit cache
+.streamlit/
+
+# Jupyter outputs
+*.ipynb
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
