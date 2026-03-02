@@ -1,0 +1,82 @@
+# System Configuration
+system:
+  random_seed: 42
+  deterministic_ops: true
+  
+# Data Configuration
+data:
+  raw_path: "data/raw/GTSRB"
+  processed_path: "data/processed"
+  image_size: [32, 32]
+  batch_size: 32
+  validation_split: 0.2
+  test_split: 0.1
+  num_classes: 43
+  
+# Data Augmentation
+augmentation:
+  rotation_range: 15
+  zoom_range: 0.1
+  brightness_range: [0.8, 1.2]
+  width_shift_range: 0.1
+  height_shift_range: 0.1
+  horizontal_flip: false
+  
+# Model Configuration
+models:
+  custom_cnn:
+    name: "CustomCNN"
+    depth: 4
+    filters_base: 32
+    dropout_rate: 0.5
+    l2_reg: 0.001
+    
+  transfer_learning:
+    name: "MobileNetV2"
+    input_shape: [96, 96, 3]
+    base_trainable: false
+    fine_tune_at: 100
+    dropout_rate: 0.3
+    
+# Training Configuration
+training:
+  epochs: 50
+  early_stopping_patience: 10
+  reduce_lr_patience: 5
+  min_lr: 1e-6
+  
+  optimizers:
+    adam:
+      learning_rate: 0.001
+      beta_1: 0.9
+      beta_2: 0.999
+      
+    sgd:
+      learning_rate: 0.01
+      momentum: 0.9
+      
+# Evaluation Configuration
+evaluation:
+  metrics: ["accuracy", "precision", "recall", "f1_score"]
+  save_confusion_matrix: true
+  save_misclassified: true
+  max_misclassified_samples: 20
+  
+# MLflow Configuration
+mlflow:
+  tracking_uri: "experiments/mlruns"
+  experiment_name: "traffic_sign_recognition"
+  
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_path: "logs/system.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+  
+# UI Configuration
+ui:
+  title: "Traffic Sign Recognition System"
+  confidence_threshold: 0.5
+  max_upload_size: 10  # MB
