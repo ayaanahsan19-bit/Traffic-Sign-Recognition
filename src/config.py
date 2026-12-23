@@ -299,3 +299,22 @@ def reload_config(config_path: Optional[str] = None) -> Config:
     _config = Config(config_path)
     _config.validate_paths()
     return _config
+
+
+# Fix: allow config.data.image_size as well as config["data"]["image_size"]
+class _AttrDict(dict):
+    def __getattr__(self, key):
+        try:
+            return self[key]
+        except KeyError:
+            raise AttributeError(key)
+
+def _wrap(value):
+    if isinstance(value, dict):
+        return _AttrDict({k: _wrap(v) for k, v in value.items()})
+    return value
+
+_original_get_config = get_config
+
+def get_config(*args, **kwargs):
+    return _wrap(_original_get_config(*args, **kwargs))

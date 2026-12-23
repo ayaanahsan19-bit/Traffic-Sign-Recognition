@@ -9,7 +9,7 @@ import tensorflow as tf
 from tensorflow.keras import layers, models, regularizers
 from tensorflow.keras.applications import MobileNetV2, EfficientNetB0, ResNet50V2
 from tensorflow.keras.callbacks import Callback
-
+import numpy as np
 from .config import get_config
 from .exceptions import ModelLoadError, TrainingError
 from .logger import get_logger
@@ -229,7 +229,7 @@ class TransferLearningModel:
         
         # Default metrics
         if metrics is None:
-            metrics = ['accuracy', 'precision', 'recall']
+            metrics = ['accuracy', tf.keras.metrics.Precision(name='precision'), tf.keras.metrics.Recall(name='recall')]
         
         # Compile model
         self.model.compile(

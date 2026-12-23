@@ -196,3 +196,16 @@ __pycache__/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+venv/
+models/
+mlruns/
+experiments/
+logs/
+reports/
+__pycache__/
+*.bak
+*.h5
+.DS_Store
+data/raw/GTSRB/Train/
+data/raw/GTSRB/Test/

@@ -396,7 +396,13 @@ class DataPreparation:
                 image = tf.image.random_flip_left_right(image)
                 image = tf.image.random_brightness(image, 0.2)
                 image = tf.image.random_contrast(image, 0.8, 1.2)
-                image = tf.image.random_zoom(image, (0.9, 1.1))
+                shape = image.shape
+                size = tf.shape(image)[:2]
+                scale = tf.random.uniform([], 0.9, 1.1)
+                new_size = tf.cast(tf.cast(size, tf.float32) * scale, tf.int32)
+                image = tf.image.resize(image, new_size)
+                image = tf.image.resize_with_crop_or_pad(image, size[0], size[1])
+                image.set_shape(shape)
             
             if label is not None:
                 # Convert label to one-hot

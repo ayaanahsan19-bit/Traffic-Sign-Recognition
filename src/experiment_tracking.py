@@ -617,3 +617,13 @@ def get_experiment_tracker(experiment_name: str,
         ExperimentTracker instance.
     """
     return ExperimentTracker(experiment_name, tracking_uri)
+
+
+# Fix: allow a run to start while another is already active
+_original_start_run = mlflow.start_run
+
+def _start_run_nested(*args, **kwargs):
+    kwargs.setdefault("nested", True)
+    return _original_start_run(*args, **kwargs)
+
+mlflow.start_run = _start_run_nested

@@ -4,6 +4,7 @@ This module implements a configurable custom CNN architecture specifically
 designed for traffic sign classification with regularization and optimization.
 """
 
+import numpy as np
 from typing import Tuple, Optional, Dict, Any, List
 import tensorflow as tf
 from tensorflow.keras import layers, models, regularizers
@@ -213,7 +214,7 @@ class CustomCNN:
         
         # Default metrics
         if metrics is None:
-            metrics = ['accuracy', 'precision', 'recall']
+            metrics = ['accuracy', tf.keras.metrics.Precision(name='precision'), tf.keras.metrics.Recall(name='recall')]
         
         # Compile model
         self.model.compile(
@@ -353,6 +354,7 @@ class LearningRateScheduler(Callback):
 
 
 class ModelCheckpointExtended(Callback):
+    logger = __import__("logging").getLogger(__name__)
     """Extended model checkpoint with validation metrics tracking."""
     
     def __init__(self, filepath: str, monitor: str = 'val_accuracy',
